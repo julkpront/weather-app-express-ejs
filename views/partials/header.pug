@@ -1,0 +1,6 @@
+header.header
+  a.logo(href="/") 🎬 Films
+  //- Buscador pequeño en todas las páginas: también hace POST /film
+  form.header__search(action="/film", method="POST")
+    input(type="text", name="title", placeholder="Buscar película...", aria-label="Título")
+    button(type="submit") Buscar

@@ -1,0 +1,11 @@
+extends layout
+
+block content
+  section.home
+    h1 Buscador de películas
+    p Escribe el título de una película para ver sus detalles.
+    if error
+      p.alert= error
+    form.search(action="/film", method="POST")
+      input(type="text", name="title", placeholder="Ej: The Matrix", required, autofocus)
+      button(type="submit") Buscar

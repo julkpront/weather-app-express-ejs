@@ -1,0 +1,20 @@
+extends layout
+
+block content
+  if film
+    article.film
+      img.film__poster(src=film.poster, alt=`Póster de ${film.title}`)
+      div.film__info
+        h1= film.title
+        p.film__meta #{film.year} · #{film.runtime} · #{film.genre}
+        p #[strong Director:] #{film.director}
+        p #[strong Reparto:] #{film.actors}
+        p #[strong Nota IMDb:] ⭐ #{film.rating}
+        h2 Sinopsis
+        p= film.plot
+        a.btn(href="/") ← Nueva búsqueda
+  else
+    section.home
+      h1 Sin resultados
+      p No hemos encontrado ninguna película con el título "#{title}".
+      a.btn(href="/") ← Probar otra búsqueda
